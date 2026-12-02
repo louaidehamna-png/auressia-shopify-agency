@@ -55,7 +55,7 @@ export function PhoneMockup() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.5, ease }}
       >
-        <div className="absolute -inset-16 -z-10 bg-[radial-gradient(closest-side,rgba(124,58,237,0.25),transparent)]" />
+        <div className="absolute -inset-16 -z-10 bg-[radial-gradient(closest-side,rgba(34,211,238,0.25),transparent)]" />
         <motion.div className="will-change-transform" animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
           {/* iPhone frame (titanium) */}
           <div className="relative rounded-[3.4rem] bg-gradient-to-b from-[#5b5b60] via-[#2c2c2e] to-[#48484b] p-[3px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]">
@@ -106,7 +106,7 @@ export function PhoneMockup() {
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                         className="flex items-center gap-3 rounded-[24px] border border-white/15 bg-[rgba(110,100,95,0.42)] p-3 text-white shadow-lg backdrop-blur-md"
                       >
-                        <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[10px] bg-violet-600 text-lg font-black text-white shadow">A</div>
+                        <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[10px] bg-cyan-400 text-lg font-black text-black shadow">A</div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-baseline justify-between gap-2">
                             <p className="truncate text-[14px] font-semibold">{n.title}</p>
@@ -133,7 +133,7 @@ export function PhoneMockup() {
             </div>
           </div>
         </motion.div>
-        <p className="mt-4 text-center text-xs text-neutral-400">Exemple d&apos;illustration</p>
+        <p className="mt-4 text-center text-xs text-zinc-500">Exemple d&apos;illustration</p>
       </motion.div>
     </MotionConfig>
   );
@@ -145,7 +145,7 @@ export function BlurTitle({ lines }: { lines: { text: string; accent?: boolean }
     <MotionConfig reducedMotion="never">
       <h1 className="text-5xl font-semibold leading-[1.02] sm:text-6xl xl:text-7xl">
         {lines.map((line, li) => (
-          <span key={li} className={`block ${line.accent ? "text-violet-600" : ""}`}>
+          <span key={li} className={`block ${line.accent ? "text-cyan-400" : ""}`}>
             {line.text.split(" ").map((w) => {
               const d = 0.15 + idx++ * 0.07;
               return (
@@ -181,10 +181,10 @@ export function Marquee({ items, reverse = false }: { items: string[]; reverse?:
             key={i}
             className={`whitespace-nowrap rounded-full px-7 py-3.5 text-xl font-bold sm:text-2xl ${
               [
-                "bg-violet-600 text-white shadow-[0_0_30px_rgba(124,58,237,0.35)]",
-                "border-2 border-violet-500 text-violet-600",
-                "bg-neutral-900 text-white",
-                "border-2 border-neutral-300 text-neutral-900",
+                "bg-cyan-400 text-black shadow-[0_0_30px_rgba(34,211,238,0.45)]",
+                "border-2 border-cyan-400/70 text-cyan-300",
+                "bg-white text-black",
+                "border-2 border-white/25 text-white",
               ][i % 4]
             }`}
           >
@@ -201,7 +201,7 @@ export function Timeline({ steps }: { steps: { title: string; text: string; tag:
     <MotionConfig reducedMotion="never">
       <div className="relative mx-auto max-w-2xl pl-14">
         <motion.div
-          className="absolute left-[19px] top-2 w-px origin-top bg-gradient-to-b from-violet-600 via-violet-600/40 to-transparent"
+          className="absolute left-[19px] top-2 w-px origin-top bg-gradient-to-b from-cyan-400 via-cyan-400/40 to-transparent"
           style={{ height: "calc(100% - 1rem)" }}
           initial={{ scaleY: 0 }}
           whileInView={{ scaleY: 1 }}
@@ -209,7 +209,7 @@ export function Timeline({ steps }: { steps: { title: string; text: string; tag:
           transition={{ duration: 1.6, ease }}
         />
         <motion.div
-          className="absolute left-[16px] h-2 w-2 rounded-full bg-violet-500 shadow-[0_0_16px_4px_rgba(124,58,237,0.6)]"
+          className="absolute left-[16px] h-2 w-2 rounded-full bg-cyan-400/100 shadow-[0_0_16px_4px_rgba(34,211,238,0.6)]"
           animate={{ top: ["0%", "95%"], opacity: [0, 1, 1, 0] }}
           transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.6 }}
         />
@@ -223,12 +223,12 @@ export function Timeline({ steps }: { steps: { title: string; text: string; tag:
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, delay: 0.3 + i * 0.25, ease }}
             >
-              <span className="absolute -left-14 flex h-10 w-10 items-center justify-center rounded-xl border border-violet-600/40 bg-white font-bold text-violet-600 shadow-[0_0_24px_rgba(124,58,237,0.25)]">
+              <span className="absolute -left-14 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/40 bg-zinc-900 font-bold text-cyan-400 shadow-[0_0_24px_rgba(34,211,238,0.25)]">
                 {i + 1}
               </span>
               <h3 className="text-xl font-semibold">{s.title}</h3>
-              <p className="mt-2 text-neutral-600">{s.text}</p>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-neutral-400">{s.tag}</p>
+              <p className="mt-2 text-zinc-400">{s.text}</p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">{s.tag}</p>
             </motion.div>
           ))}
         </div>
@@ -250,7 +250,7 @@ export function StickyCta() {
       {show && (
         <motion.a
           href="#inscription"
-          className="fixed inset-x-4 bottom-4 z-40 flex flex-col items-center rounded-2xl bg-[#1d1d1f] py-3 text-white shadow-[0_10px_40px_rgba(124,58,237,0.35)] md:hidden"
+          className="fixed inset-x-4 bottom-4 z-40 flex flex-col items-center rounded-2xl bg-cyan-400 py-3 text-black shadow-[0_10px_40px_rgba(34,211,238,0.35)] md:hidden"
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
@@ -294,21 +294,21 @@ export function ScrollStory() {
             />
             <defs>
               <linearGradient id="g" x1="0" x2="1">
-                <stop offset="0" stopColor="#7c3aed" stopOpacity="0" />
-                <stop offset="0.5" stopColor="#7c3aed" />
-                <stop offset="1" stopColor="#7c3aed" stopOpacity="0.2" />
+                <stop offset="0" stopColor="#22d3ee" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#22d3ee" />
+                <stop offset="1" stopColor="#22d3ee" stopOpacity="0.2" />
               </linearGradient>
             </defs>
           </svg>
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-violet-600">— Les relances</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">— Les relances</p>
               <h2 className="mt-3 text-5xl font-bold leading-[1.02] sm:text-6xl">
                 Trois messages.
                 <br />
-                <span className="text-[#86868b]">Zéro oubli.</span>
+                <span className="text-zinc-500">Zéro oubli.</span>
               </h2>
-              <p className="mt-5 max-w-md text-neutral-600">
+              <p className="mt-5 max-w-md text-zinc-400">
                 Chaque relance a un rôle. Vous gardez la main sur le texte, l&apos;outil s&apos;occupe du moment.
               </p>
             </div>
@@ -318,7 +318,7 @@ export function ScrollStory() {
                 return (
                   <motion.div
                     key={r.day}
-                    className="absolute inset-x-0 mx-auto w-full max-w-md rounded-3xl border border-neutral-200 bg-gradient-to-br from-white to-violet-50 p-7 shadow-2xl will-change-transform"
+                    className="absolute inset-x-0 mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-800 to-zinc-900 p-7 shadow-2xl will-change-transform"
                     animate={{
                       y: offset * 26,
                       x: offset * 18,
@@ -330,20 +330,20 @@ export function ScrollStory() {
                     transition={{ type: "spring", stiffness: 200, damping: 26 }}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-neutral-400">0{i + 1}</span>
-                      <span className="h-2 w-2 rounded-full bg-violet-600 shadow-[0_0_12px_rgba(124,58,237,0.8)]" />
+                      <span className="font-mono text-xs text-zinc-500">0{i + 1}</span>
+                      <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
                     </div>
-                    <p className="mt-5 text-6xl font-semibold text-violet-600">{r.day}</p>
+                    <p className="mt-5 text-6xl font-semibold text-cyan-400">{r.day}</p>
                     <p className="mt-2 font-semibold">{r.tone}</p>
-                    <p className="mt-4 rounded-2xl bg-neutral-100 p-4 text-sm leading-relaxed text-neutral-600">{r.msg}</p>
+                    <p className="mt-4 rounded-2xl bg-white/5 p-4 text-sm leading-relaxed text-zinc-400">{r.msg}</p>
                   </motion.div>
                 );
               })}
             </div>
           </div>
-          <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 font-mono text-xs text-neutral-400 md:flex">
+          <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 font-mono text-xs text-zinc-500 md:flex">
             {relances.map((r, i) => (
-              <span key={r.day} className={i === active ? "text-neutral-900" : ""}>0{i + 1}</span>
+              <span key={r.day} className={i === active ? "text-white" : ""}>0{i + 1}</span>
             ))}
           </div>
         </div>
@@ -354,22 +354,22 @@ export function ScrollStory() {
 
 const rows = [
   { name: "M. Martin", what: "Salle de bain", amount: 2450, status: "Signé", c: "bg-emerald-400/15 text-emerald-300" },
-  { name: "Mme Roux", what: "Tableau électrique", amount: 1180, status: "Relance 2/3", c: "bg-violet-600/15 text-violet-500" },
+  { name: "Mme Roux", what: "Tableau électrique", amount: 1180, status: "Relance 2/3", c: "bg-cyan-400/15 text-cyan-300" },
   { name: "SCI Azur", what: "Rénovation bureau", amount: 8900, status: "À appeler", c: "bg-red-400/15 text-red-300" },
-  { name: "M. Benali", what: "Chauffe-eau", amount: 740, status: "Relance 1/3", c: "bg-violet-600/15 text-violet-500" },
+  { name: "M. Benali", what: "Chauffe-eau", amount: 740, status: "Relance 1/3", c: "bg-cyan-400/15 text-cyan-300" },
 ];
 
 export function DashboardMock() {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-4">
-      <div className="mb-3 flex items-center justify-between text-xs text-neutral-500">
+    <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
+      <div className="mb-3 flex items-center justify-between text-xs text-zinc-400">
         <span>Mes devis</span><span>Exemple</span>
       </div>
       <div className="space-y-2">
         {rows.map((r, i) => (
           <motion.div
             key={r.name}
-            className="flex items-center justify-between rounded-xl bg-neutral-100 px-3 py-2.5 text-sm"
+            className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5 text-sm"
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -377,7 +377,7 @@ export function DashboardMock() {
           >
             <div>
               <p className="font-medium">{r.name}</p>
-              <p className="text-xs text-neutral-400">{r.what} · <CountUp to={r.amount} suffix=" €" /></p>
+              <p className="text-xs text-zinc-500">{r.what} · <CountUp to={r.amount} suffix=" €" /></p>
             </div>
             <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${r.c}`}>{r.status}</span>
           </motion.div>
@@ -393,8 +393,8 @@ export function QuestionButton() {
       href="/contact"
       className="fixed bottom-24 right-4 z-40 hidden items-center gap-2 md:bottom-6 md:flex"
     >
-      <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-white shadow">Une question ?</span>
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-600 text-white shadow-[0_8px_30px_rgba(124,58,237,0.4)]">?</span>
+      <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-black shadow">Une question ?</span>
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-black shadow-[0_8px_30px_rgba(34,211,238,0.4)]">?</span>
     </a>
   );
 }
@@ -404,7 +404,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-violet-600 via-violet-500 to-violet-700 shadow-[0_0_12px_rgba(124,58,237,0.7)]"
+      className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.7)]"
       style={{ scaleX: scrollYProgress }}
     />
   );
@@ -434,21 +434,21 @@ export function DevisScene() {
 
   return (
     <MotionConfig reducedMotion="never">
-      <div ref={ref} className="relative mx-auto mt-16 h-[260px] max-w-3xl overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
+      <div ref={ref} className="relative mx-auto mt-16 h-[260px] max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
         {inView && (
           <div key={cycle} className="absolute inset-0">
             {/* devis paper */}
             <motion.div
-              className="absolute left-[8%] top-1/2 w-[110px] -translate-y-1/2 rounded-lg border border-neutral-200 bg-white p-3 text-neutral-900 shadow-xl sm:w-[130px]"
+              className="absolute left-[8%] top-1/2 w-[110px] -translate-y-1/2 rounded-lg bg-white p-3 text-zinc-900 shadow-xl sm:w-[130px]"
               initial={{ x: 0, rotate: -6, opacity: 0 }}
               animate={{ x: [0, 0, 60], rotate: [-6, -6, 8], opacity: [0, 1, 0], scale: [1, 1, 0.4] }}
               transition={{ duration: 1.4, times: [0, 0.4, 1], ease }}
             >
               <p className="text-[10px] font-bold">DEVIS N°0142</p>
               <div className="mt-2 space-y-1">
-                <div className="h-1.5 w-full rounded bg-white/20" />
-                <div className="h-1.5 w-4/5 rounded bg-white/20" />
-                <div className="h-1.5 w-3/5 rounded bg-white/20" />
+                <div className="h-1.5 w-full rounded bg-zinc-200" />
+                <div className="h-1.5 w-4/5 rounded bg-zinc-200" />
+                <div className="h-1.5 w-3/5 rounded bg-zinc-200" />
               </div>
               <p className="mt-2 text-right text-xs font-bold">
                 2 450 €
@@ -465,18 +465,18 @@ export function DevisScene() {
                 transition={{ delay: 1.2 + i * 0.6, type: "spring", stiffness: 320, damping: 18 }}
               >
                 <motion.span
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-xl shadow-[0_0_24px_rgba(124,58,237,0.45)]"
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400 text-xl shadow-[0_0_24px_rgba(34,211,238,0.45)]"
                   animate={{ y: [0, -14, 0] }}
                   transition={{ delay: 1.5 + i * 0.6, duration: 0.6 }}
                 >
                   ✉️
                 </motion.span>
-                <span className="font-mono text-xs text-neutral-600">{d}</span>
+                <span className="font-mono text-xs text-zinc-400">{d}</span>
               </motion.div>
             ))}
             {/* signed stamp */}
             <motion.div
-              className="absolute right-[3%] top-1/2 -translate-y-1/2 rounded-xl border-[3px] border-emerald-500 px-2.5 py-1.5 text-base sm:right-[6%] sm:border-4 sm:px-4 sm:py-2 font-black tracking-widest text-emerald-500 sm:text-2xl"
+              className="absolute right-[3%] top-1/2 -translate-y-1/2 rounded-xl border-[3px] border-emerald-400 px-2.5 py-1.5 text-base sm:right-[6%] sm:border-4 sm:px-4 sm:py-2 font-black tracking-widest text-emerald-400 sm:text-2xl"
               initial={{ opacity: 0, scale: 2.6, rotate: -25 }}
               animate={{ opacity: 1, scale: 1, rotate: -12 }}
               transition={{ delay: 3.3, type: "spring", stiffness: 500, damping: 14 }}
@@ -485,14 +485,14 @@ export function DevisScene() {
             </motion.div>
             {/* connecting line */}
             <motion.div
-              className="absolute left-[22%] right-[22%] top-[calc(50%+46px)] h-px origin-left bg-gradient-to-r from-violet-600/60 to-emerald-400/60"
+              className="absolute left-[22%] right-[22%] top-[calc(50%+46px)] h-px origin-left bg-gradient-to-r from-cyan-400/60 to-emerald-400/60"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 1.1, duration: 2.2, ease: "linear" }}
             />
           </div>
         )}
-        <p className="absolute bottom-3 left-0 right-0 text-center text-[11px] text-neutral-400">Exemple d&apos;illustration</p>
+        <p className="absolute bottom-3 left-0 right-0 text-center text-[11px] text-zinc-500">Exemple d&apos;illustration</p>
       </div>
     </MotionConfig>
   );
@@ -510,7 +510,7 @@ export function HeroTitle() {
   return (
     <MotionConfig reducedMotion="never">
       <motion.h1
-        className="text-[3.4rem] font-bold leading-[1.04] tracking-[-0.045em] text-[#1d1d1f] sm:text-7xl xl:text-[5.6rem]"
+        className="text-[3.4rem] font-bold leading-[1.04] tracking-[-0.045em] text-white sm:text-7xl xl:text-[5.6rem]"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease }}
@@ -521,7 +521,7 @@ export function HeroTitle() {
             <AnimatePresence mode="wait">
               <motion.span
                 key={rotating[i]}
-                className="inline-block bg-gradient-to-r from-violet-600 via-fuchsia-500 to-violet-500 bg-clip-text text-transparent"
+                className="inline-block bg-gradient-to-r from-cyan-400 via-sky-400 to-cyan-300 bg-clip-text text-transparent"
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 exit={{ y: "-100%", opacity: 0 }}
@@ -532,7 +532,7 @@ export function HeroTitle() {
             </AnimatePresence>
           </span>
         </span>
-        <span className="block text-[#86868b]">On les relance pour vous.</span>
+        <span className="block text-zinc-500">On les relance pour vous.</span>
       </motion.h1>
     </MotionConfig>
   );
