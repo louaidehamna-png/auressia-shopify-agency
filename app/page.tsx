@@ -47,9 +47,9 @@ export default function HomePage() {
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.12),transparent_60%)]" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 text-center lg:grid-cols-[1.15fr_0.85fr] lg:text-left">
             <div>
-            <Reveal><p className="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-neutral-600">
-              <span className="h-1.5 w-1.5 rounded-full bg-violet-600" /> Offre Fondateurs · 50 places
-            </p></Reveal>
+            <Reveal><a href="#offre" className="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-neutral-600 transition hover:border-violet-400 hover:text-violet-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-violet-600" /> Offre Fondateurs · 50 places →
+            </a></Reveal>
             <HeroTitle />
             <Reveal delay={0.2}><p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-600 lg:mx-0">
               Un devis sans réponse n&apos;est pas forcément un non. Souvent, le client a juste oublié.
@@ -66,7 +66,7 @@ export default function HomePage() {
         
 
         {/* OFFRE FONDATEURS */}
-        <section className="px-4 py-20">
+        <section id="offre" className="scroll-mt-24 px-4 py-20">
           <Reveal><div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-violet-600/40 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.18),transparent_65%)] p-8 sm:p-12">
             <p className="text-center font-mono text-xs uppercase tracking-widest text-violet-600">🔥 Offre Fondateurs · réservée aux 50 premiers inscrits</p>
             <h2 className="mt-4 text-center text-4xl font-bold sm:text-6xl">
@@ -201,6 +201,7 @@ export default function HomePage() {
                   ))}
                   <li className="flex gap-2 text-neutral-400"><X className="h-4 w-4" />Relances SMS</li>
                 </ul>
+                <a href="#inscription" className="mt-8 flex h-12 items-center justify-center rounded-xl bg-[#1d1d1f] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-black">Réserver ma place fondateur →</a>
               </div>
               <div className="relative rounded-3xl border border-violet-600/50 bg-violet-600/[0.06] p-8">
                 <span className="absolute -top-3 left-8 rounded-full bg-violet-600 px-3 py-1 text-xs font-semibold text-white">Bientôt</span>
@@ -212,6 +213,7 @@ export default function HomePage() {
                     <li key={f} className="flex gap-2"><Check className="h-4 w-4 text-violet-600" />{f}</li>
                   ))}
                 </ul>
+                <a href="#inscription" className="mt-8 flex h-12 items-center justify-center rounded-xl border-2 border-violet-600 font-semibold text-violet-700 transition hover:bg-violet-50">Être prévenu du lancement →</a>
               </div>
             </div>
           </div></Reveal>
