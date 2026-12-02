@@ -169,8 +169,8 @@ export default function HomePage() {
         <section className="px-4 py-20">
           <Reveal><div className="mx-auto max-w-5xl">
             <p className="text-center text-sm font-semibold text-cyan-400">Bientôt dans la version Pro</p>
-            <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">Le chantier est fini.<br /><span className="text-zinc-500">L&apos;avis Google arrive.</span></h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-zinc-400">Après la prestation, l&apos;outil demande un avis à votre client au bon moment. Plus d&apos;avis, plus de nouveaux clients qui vous trouvent.</p>
+            <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">La prestation est finie.<br /><span className="text-zinc-500">L&apos;avis Google arrive.</span></h2>
+            <p className="mx-auto mt-4 max-w-xl text-center text-zinc-400">Quand la prestation est terminée, l&apos;outil demande un avis à votre client au bon moment. Plus d&apos;avis, plus de nouveaux clients qui vous trouvent.</p>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {[
                 { t: "Vous marquez « terminé »", d: "Un clic quand le chantier ou la prestation est fini." },
