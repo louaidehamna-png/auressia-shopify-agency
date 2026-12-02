@@ -106,7 +106,7 @@ export function PhoneMockup() {
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                         className="flex items-center gap-3 rounded-[24px] border border-white/15 bg-[rgba(110,100,95,0.42)] p-3 text-white shadow-lg backdrop-blur-md"
                       >
-                        <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[10px] bg-zinc-900 shadow">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo-icon-light.png" alt="" className="h-6 w-6" /></div>
+                        <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[10px] bg-zinc-900 shadow">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo-light-v2.png" alt="" className="h-6 w-6" /></div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-baseline justify-between gap-2">
                             <p className="truncate text-[14px] font-semibold">{n.title}</p>
