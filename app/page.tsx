@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: Mail, tag: "AJOUT", title: "Un devis ajouté en 30 secondes", text: "Transférez l'email du devis, déposez le PDF ou tapez simplement le nom, l'email et le montant." },
-  { icon: BellRing, tag: "RELANCES", title: "Les relances partent toutes seules", text: "À J+3, J+7 et J+14, ou au rythme que vous choisissez. À votre nom, avec votre ton." },
-  { icon: CircleStop, tag: "ARRÊT AUTO", title: "Jamais de relance gênante", text: "Tout s'arrête dès que le client répond, ou quand vous cliquez sur « signé » ou « perdu »." },
-  { icon: PhoneCall, tag: "PRIORITÉS", title: "Vous savez qui appeler", text: "Un tableau clair de vos devis en attente, et une alerte quand un gros devis mérite un coup de fil." },
+  { icon: Mail, tag: "Ajout", title: "Un devis ajouté en 30 secondes", text: "Transférez l'email du devis, déposez le PDF ou tapez simplement le nom, l'email et le montant." },
+  { icon: BellRing, tag: "Relances", title: "Les relances partent toutes seules", text: "À J+3, J+7 et J+14, ou au rythme que vous choisissez. À votre nom, avec votre ton." },
+  { icon: CircleStop, tag: "Arrêt auto", title: "Jamais de relance gênante", text: "Tout s'arrête dès que le client répond, ou quand vous cliquez sur « signé » ou « perdu »." },
+  { icon: PhoneCall, tag: "Priorités", title: "Vous savez qui appeler", text: "Un tableau clair de vos devis en attente, et une alerte quand un gros devis mérite un coup de fil." },
 ];
 
 const steps = [
@@ -47,7 +47,7 @@ export default function HomePage() {
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.12),transparent_60%)]" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 text-center lg:grid-cols-[1.15fr_0.85fr] lg:text-left">
             <div>
-            <Reveal><a href="#offre" className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-zinc-400 transition hover:border-cyan-300 hover:text-cyan-300">
+            <Reveal><a href="#offre" className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm font-semibold text-zinc-400 transition hover:border-cyan-300 hover:text-cyan-300">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" /> Offre Fondateurs · 50 places →
             </a></Reveal>
             <HeroTitle />
@@ -68,7 +68,7 @@ export default function HomePage() {
         {/* OFFRE FONDATEURS */}
         <section id="offre" className="scroll-mt-24 px-4 py-20">
           <Reveal><div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-cyan-400/40 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.18),transparent_65%)] p-8 sm:p-12">
-            <p className="text-center font-mono text-xs uppercase tracking-widest text-cyan-400">🔥 Offre Fondateurs · réservée aux 50 premiers inscrits</p>
+            <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-1.5 text-center text-sm font-semibold text-cyan-300"><span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />Offre Fondateurs · réservée aux 50 premiers inscrits</p>
             <h2 className="mt-4 text-center text-4xl font-bold sm:text-6xl">
               Tout ce qu&apos;il faut pour
               <br />
@@ -100,9 +100,13 @@ export default function HomePage() {
 
         {/* COMPATIBLE */}
         <section className="border-y border-white/5 px-4 py-6">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-            <span className="text-zinc-400">Fonctionne avec vos outils actuels</span>
-            <span>Gmail</span><span>Outlook</span><span>PDF</span><span>Word</span><span>Tout logiciel de devis</span><span>RGPD</span>
+          <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+            <span className="text-sm font-medium text-zinc-300">Pensé pour vos outils actuels</span>
+            <div className="flex flex-wrap justify-center gap-2">
+              {["Gmail", "Outlook", "Devis en PDF", "Devis Word"].map((t) => (
+                <span key={t} className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-white">{t}</span>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -111,14 +115,14 @@ export default function HomePage() {
         {/* FEATURES */}
         <section id="fonctionnalites" className="scroll-mt-24 px-4 py-20">
           <Reveal><div className="mx-auto max-w-5xl">
-            <p className="text-center font-mono text-xs uppercase tracking-widest text-cyan-400">Fonctionnalités</p>
+            <p className="text-center text-sm font-semibold text-cyan-400">Fonctionnalités</p>
             <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">Tout pour relancer.<br /><span className="text-zinc-500">Rien à apprendre.</span></h2>
             <div className="mt-12 grid gap-4 sm:grid-cols-2">
               {features.map(({ icon: Icon, tag, title, text }, i) => (
                 <Reveal key={title} delay={i * 0.08}><div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.10),transparent_60%)]">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-zinc-500">0{i + 1}</span>
-                    <span className="font-mono text-[10px] tracking-widest text-cyan-400">{tag}</span>
+                    <span className="text-xs font-medium text-zinc-500">0{i + 1}</span>
+                    <span className="text-xs font-semibold text-cyan-400">{tag}</span>
                   </div>
                   <span className="mt-6 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10"><Icon className="h-6 w-6 text-cyan-400" /></span>
                   <h3 className="mt-4 text-xl font-semibold">{title}</h3>
@@ -129,7 +133,7 @@ export default function HomePage() {
             <Reveal className="mt-4">
               <div className="grid items-center gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-transparent p-8 md:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[10px] tracking-widest text-cyan-400">TABLEAU DE BORD</p>
+                  <p className="text-xs font-semibold text-cyan-400">Tableau de bord</p>
                   <h3 className="mt-3 text-3xl font-semibold">Tous vos devis, d&apos;un coup d&apos;œil.</h3>
                   <p className="mt-3 text-zinc-400">Signés, en cours de relance, à appeler. Vous savez exactement où agir, sans tableur.</p>
                 </div>
@@ -142,7 +146,7 @@ export default function HomePage() {
         {/* STEPS */}
         <section className="px-4 py-20">
           <Reveal><div className="mx-auto max-w-5xl">
-            <p className="text-center font-mono text-xs uppercase tracking-widest text-cyan-400">Fonctionnement</p>
+            <p className="text-center text-sm font-semibold text-cyan-400">Fonctionnement</p>
             <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">3 étapes. C&apos;est tout.</h2>
             <p className="mt-3 text-center text-zinc-400">Du devis envoyé au devis signé, sans formation.</p>
             <div className="mt-14"><Timeline steps={steps} /></div>
@@ -164,7 +168,7 @@ export default function HomePage() {
         {/* BIENTOT AVIS */}
         <section className="px-4 py-20">
           <Reveal><div className="mx-auto max-w-5xl">
-            <p className="text-center font-mono text-xs uppercase tracking-widest text-cyan-400">Bientôt dans la version Pro</p>
+            <p className="text-center text-sm font-semibold text-cyan-400">Bientôt dans la version Pro</p>
             <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">Le chantier est fini.<br /><span className="text-zinc-500">L&apos;avis Google arrive.</span></h2>
             <p className="mx-auto mt-4 max-w-xl text-center text-zinc-400">Après la prestation, l&apos;outil demande un avis à votre client au bon moment. Plus d&apos;avis, plus de nouveaux clients qui vous trouvent.</p>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -174,7 +178,7 @@ export default function HomePage() {
                 { t: "Les avis s'accumulent", d: "Sans y penser, et sans relancer vous-même chaque client." },
               ].map((x, i) => (
                 <Reveal key={x.t} delay={i * 0.1}><div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <p className="font-mono text-[10px] tracking-widest text-cyan-400">ÉTAPE {i + 1}</p>
+                  <p className="text-xs font-semibold text-cyan-400">Étape {i + 1}</p>
                   <h3 className="mt-3 text-lg font-semibold">{x.t}</h3>
                   <p className="mt-2 text-sm text-zinc-400">{x.d}</p>
                 </div></Reveal>
@@ -186,7 +190,7 @@ export default function HomePage() {
         {/* PRICING */}
         <section id="tarifs" className="scroll-mt-24 px-4 py-20">
           <Reveal><div className="mx-auto max-w-4xl">
-            <p className="text-center font-mono text-xs uppercase tracking-widest text-cyan-400">Tarifs</p>
+            <p className="text-center text-sm font-semibold text-cyan-400">Tarifs</p>
             <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">Clair. Sans surprise.</h2>
             <p className="mt-3 text-center text-zinc-400">Sans engagement. Les 50 premiers inscrits bénéficient de l&apos;Offre Fondateurs.</p>
             <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -222,7 +226,7 @@ export default function HomePage() {
         {/* FONDATEUR */}
         <section className="px-4 py-16">
           <Reveal><div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-10">
-            <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">Mot du fondateur</p>
+            <p className="text-sm font-semibold text-cyan-400">Mot du fondateur</p>
             <p className="mt-4 text-lg leading-relaxed text-zinc-200">
               « Les grandes entreprises ont des commerciaux pour relancer leurs devis. Un artisan ou un indépendant seul n&apos;a pas ce temps-là.
               J&apos;ai lancé Auressia Relance pour que ce travail se fasse tout seul, sans changer vos habitudes ni votre logiciel. »

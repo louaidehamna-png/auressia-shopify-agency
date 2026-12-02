@@ -228,7 +228,7 @@ export function Timeline({ steps }: { steps: { title: string; text: string; tag:
               </span>
               <h3 className="text-xl font-semibold">{s.title}</h3>
               <p className="mt-2 text-zinc-400">{s.text}</p>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">{s.tag}</p>
+              <p className="mt-2 text-sm font-semibold text-zinc-500">{s.tag}</p>
             </motion.div>
           ))}
         </div>
@@ -302,7 +302,7 @@ export function ScrollStory() {
           </svg>
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">— Les relances</p>
+              <p className="text-sm font-semibold text-cyan-400">Les relances</p>
               <h2 className="mt-3 text-5xl font-bold leading-[1.02] sm:text-6xl">
                 Trois messages.
                 <br />
@@ -330,7 +330,7 @@ export function ScrollStory() {
                     transition={{ type: "spring", stiffness: 200, damping: 26 }}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-zinc-500">0{i + 1}</span>
+                      <span className="text-xs font-medium text-zinc-500">0{i + 1}</span>
                       <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
                     </div>
                     <p className="mt-5 text-6xl font-semibold text-cyan-400">{r.day}</p>
@@ -341,7 +341,7 @@ export function ScrollStory() {
               })}
             </div>
           </div>
-          <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 font-mono text-xs text-zinc-500 md:flex">
+          <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-xs font-medium text-zinc-500 md:flex">
             {relances.map((r, i) => (
               <span key={r.day} className={i === active ? "text-white" : ""}>0{i + 1}</span>
             ))}
@@ -471,7 +471,7 @@ export function DevisScene() {
                 >
                   ✉️
                 </motion.span>
-                <span className="font-mono text-xs text-zinc-400">{d}</span>
+                <span className="text-xs font-medium text-zinc-400">{d}</span>
               </motion.div>
             ))}
             {/* signed stamp */}
