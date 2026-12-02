@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Mail } from "lucide-react";
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -469,7 +470,7 @@ export function DevisScene() {
                   animate={{ y: [0, -14, 0] }}
                   transition={{ delay: 1.5 + i * 0.6, duration: 0.6 }}
                 >
-                  ✉️
+                  <Mail className="h-5 w-5 text-black" />
                 </motion.span>
                 <span className="text-xs font-medium text-zinc-400">{d}</span>
               </motion.div>

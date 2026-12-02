@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WaitlistForm } from "@/components/relance/WaitlistForm";
 import { Reveal, PhoneMockup, HeroTitle, Marquee, Timeline, StickyCta, ScrollStory, DashboardMock, QuestionButton, ScrollProgress, DevisScene } from "@/components/relance/Motion";
-import { Mail, BellRing, CircleStop, PhoneCall, Check, X } from "lucide-react";
+import { Mail, BellRing, CircleStop, PhoneCall, Check, X, ShieldCheck } from "lucide-react";
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.auressia.fr";
 
@@ -91,7 +91,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="mx-auto mt-4 flex max-w-4xl items-center gap-4 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-5">
-              <span className="text-2xl">🛡️</span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/15"><ShieldCheck className="h-5 w-5 text-emerald-400" /></span>
               <p className="text-sm text-zinc-200"><strong className="text-white">Satisfait ou remboursé.</strong> Pendant 30 jours après votre premier paiement, vous pouvez être remboursé sans avoir à vous justifier.</p>
             </div>
             <div className="mt-10"><WaitlistForm /></div>
