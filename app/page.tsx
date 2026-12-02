@@ -10,7 +10,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.auressia.fr";
 export const metadata: Metadata = {
   title: { absolute: "Auressia : vos devis relancés automatiquement" },
   description:
-    "Vous envoyez des devis et n'avez pas le temps de relancer ? Auressia Relance relance vos clients à votre place, à votre nom, jusqu'à ce qu'ils répondent.",
+    "Vous envoyez des devis et n'avez pas le temps de relancer ? Auressia relance vos clients à votre place, à votre nom, jusqu'à ce qu'ils répondent.",
   alternates: { canonical: BASE_URL },
 };
 
@@ -29,7 +29,7 @@ const steps = [
 
 const faqs = [
   { q: "Est-ce que le client sait que c'est automatique ?", a: "Les relances partent à votre nom, avec le texte que vous validez. Elles sont écrites comme un vrai message, pas comme une publicité." },
-  { q: "Je dois changer de logiciel de devis ?", a: "Non. Vous gardez votre outil actuel. Auressia Relance s'occupe seulement de ce qui se passe après l'envoi." },
+  { q: "Je dois changer de logiciel de devis ?", a: "Non. Vous gardez votre outil actuel. Auressia s'occupe seulement de ce qui se passe après l'envoi." },
   { q: "Et si le client a déjà répondu ?", a: "Les relances s'arrêtent dès qu'il répond, ou dès que vous marquez le devis comme signé ou perdu." },
   { q: "C'est disponible quand ?", a: "L'outil est en construction. Les inscrits sont prévenus en premier. Les 50 premiers bénéficient de l'Offre Fondateurs." },
   { q: "Que se passe-t-il après les 12 mois à 29 € ?", a: "L'abonnement passe au prix normal de 39 € par mois. Vous êtes prévenu à l'avance et vous pouvez arrêter quand vous voulez, sans engagement." },
@@ -53,7 +53,7 @@ export default function HomePage() {
             <HeroTitle />
             <Reveal delay={0.2}><p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-zinc-400 lg:mx-0">
               Un devis sans réponse n&apos;est pas forcément un non. Souvent, le client a juste oublié.
-              Auressia Relance le relance <strong className="text-white">automatiquement, à votre nom</strong>, pendant que vous travaillez.
+              Auressia le relance <strong className="text-white">automatiquement, à votre nom</strong>, pendant que vous travaillez.
             </p></Reveal>
             <Reveal delay={0.3} className="mt-10">
               <WaitlistForm id="inscription" align="left" />
@@ -229,7 +229,7 @@ export default function HomePage() {
             <p className="text-sm font-semibold text-cyan-400">Mot du fondateur</p>
             <p className="mt-4 text-lg leading-relaxed text-zinc-200">
               « Les grandes entreprises ont des commerciaux pour relancer leurs devis. Un artisan ou un indépendant seul n&apos;a pas ce temps-là.
-              J&apos;ai lancé Auressia Relance pour que ce travail se fasse tout seul, sans changer vos habitudes ni votre logiciel. »
+              J&apos;ai lancé Auressia pour les aider à gagner du temps et en efficacité, sans chambouler leurs habitudes. »
             </p>
             <p className="mt-6 font-semibold">Louai Dehamna</p>
             <p className="text-sm text-zinc-400">Fondateur d&apos;Auressia · Nice</p>
