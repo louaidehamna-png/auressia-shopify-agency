@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 
 export function WaitlistForm({ id, align = "center" }: { id?: string; align?: "center" | "left" }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [volume, setVolume] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,13 +39,31 @@ export function WaitlistForm({ id, align = "center" }: { id?: string; align?: "c
     <form id={id} onSubmit={onSubmit} className={`mx-auto flex w-full max-w-md flex-col gap-3 ${align === "left" ? "lg:mx-0" : ""}`}>
       <input name="email" type="email" required placeholder="Votre email" className={input} />
       <input name="activity" required minLength={2} placeholder="Votre métier (plombier, nettoyage...)" className={input} />
-      <select name="quotesPerMonth" defaultValue="" className={`${input} [&>option]:text-white`}>
-        <option value="">Devis envoyés par mois (facultatif)</option>
-        <option value="moins de 10">Moins de 10</option>
-        <option value="10 à 30">10 à 30</option>
-        <option value="30 à 100">30 à 100</option>
-        <option value="plus de 100">Plus de 100</option>
-      </select>
+      <div className="text-left">
+        <p className="mb-2 text-sm text-zinc-400">Devis envoyés par mois <span className="text-zinc-500">(facultatif)</span></p>
+        <input type="hidden" name="quotesPerMonth" value={volume} />
+        <div className="grid grid-cols-4 gap-2">
+          {[
+            { v: "moins de 10", l: "< 10" },
+            { v: "10 à 30", l: "10-30" },
+            { v: "30 à 100", l: "30-100" },
+            { v: "plus de 100", l: "100+" },
+          ].map((o) => (
+            <button
+              key={o.v}
+              type="button"
+              onClick={() => setVolume(volume === o.v ? "" : o.v)}
+              className={`h-11 rounded-xl border text-sm font-semibold transition ${
+                volume === o.v
+                  ? "border-cyan-400 bg-cyan-400/15 text-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.25)]"
+                  : "border-white/15 bg-white/5 text-zinc-300 hover:border-white/30"
+              }`}
+            >
+              {o.l}
+            </button>
+          ))}
+        </div>
+      </div>
       <button
         type="submit"
         disabled={status === "sending"}
