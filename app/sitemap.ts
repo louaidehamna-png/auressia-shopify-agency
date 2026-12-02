@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/lib/blog";
-import { services } from "@/lib/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.auressia.fr";
@@ -15,13 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
-    url: `${baseUrl}/services/${s.handle}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
   return [
     {
       url: baseUrl,
@@ -29,25 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
     },
-    {
-      url: `${baseUrl}/relance`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    ...servicePages,
-    {
-      url: `${baseUrl}/a-propos`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+    
     {
       url: `${baseUrl}/contact`,
       lastModified: now,

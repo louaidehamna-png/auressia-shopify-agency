@@ -207,10 +207,10 @@ export default async function BlogArticlePage({ params }: Props) {
               Audit gratuit de 30 minutes, réponse sous 48h.
             </p>
             <Link
-              href="/#services"
+              href="/"
               className="inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              Voir les services
+              Découvrir Auressia
             </Link>
           </div>
         </div>
