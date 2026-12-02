@@ -7,13 +7,14 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
 const links = [
+  { label: "Relance devis", href: "/relance" },
   { label: "Services", href: "/services" },
   { label: "À propos", href: "/a-propos" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
-export function Navbar() {
+export function Navbar({ dark = false }: { dark?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -26,9 +27,11 @@ export function Navbar() {
     <header className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
       <nav
         className={`flex items-center gap-1 rounded-full px-3 py-2 transition-all duration-300 ${
-          scrolled
-            ? "bg-background/90 border border-border shadow-sm backdrop-blur-md"
-            : "bg-background/70 border border-border/50 backdrop-blur-sm"
+          dark
+            ? "bg-white/95 border border-neutral-200 shadow-sm text-neutral-900"
+            : scrolled
+              ? "bg-background/90 border border-border shadow-sm backdrop-blur-md"
+              : "bg-background/70 border border-border/50 backdrop-blur-sm"
         }`}
       >
         <Link href="/" className="mr-3 flex items-center gap-2 px-2">
@@ -43,7 +46,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground rounded-full transition-colors"
+              className={cn("px-3 py-1.5 text-sm rounded-full transition-colors", dark ? "text-neutral-600 hover:text-neutral-900" : "text-muted-foreground hover:text-foreground")}
             >
               {link.label}
             </Link>
@@ -51,13 +54,15 @@ export function Navbar() {
         </div>
 
         <Link
-          href="/contact"
+          href={dark ? "/relance#inscription" : "/contact"}
           className={cn(
             buttonVariants({ size: "sm" }),
-            "ml-3 rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
+            dark
+              ? "ml-3 rounded-full bg-[#1d1d1f] text-white hover:bg-black"
+              : "ml-3 rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
           )}
         >
-          Audit gratuit
+          {dark ? "Place fondateur →" : "Audit gratuit"}
         </Link>
       </nav>
     </header>
