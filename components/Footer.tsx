@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { metiers } from "@/lib/metiers";
 
 const links = [
   { label: "Fonctionnalités", href: "/#fonctionnalites" },
@@ -27,6 +28,14 @@ export function Footer() {
               </Link>
             ))}
           </nav>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <span className="text-zinc-500">Par métier :</span>
+          {metiers.map((m) => (
+            <Link key={m.slug} href={`/relance-devis/${m.slug}`} className="text-zinc-400 transition-colors hover:text-white">
+              {m.nom.charAt(0).toUpperCase() + m.nom.slice(1)}
+            </Link>
+          ))}
         </div>
         <div className="mt-8 flex flex-col gap-2 border-t border-white/5 pt-8 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Auressia. Tous droits réservés.</p>
