@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "Auressia",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Auressia : vos devis relancés automatiquement" }],
+    images: [{ url: "/og-image-v2.png", width: 1200, height: 630, alt: "Auressia : vos devis relancés automatiquement" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", images: ["/og-image-v2.png"] },
   robots: { index: true, follow: true },
 };
 

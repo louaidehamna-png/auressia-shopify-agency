@@ -36,9 +36,16 @@ const faqs = [
   { q: "Comment marche le remboursement ?", a: "Pendant les 30 jours qui suivent votre premier paiement, vous pouvez demander à être remboursé, sans avoir à vous justifier." },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <ScrollProgress />
       <Navbar />
       <main className="overflow-x-clip bg-[#18181b] font-sans text-white [&_h1]:font-sans [&_h2]:font-sans [&_h3]:font-sans [&_h1]:tracking-[-0.045em] [&_h2]:tracking-[-0.04em] [&_h3]:tracking-[-0.02em]">
@@ -116,7 +123,7 @@ export default function HomePage() {
         <section id="fonctionnalites" className="scroll-mt-24 px-4 py-20">
           <Reveal><div className="mx-auto max-w-5xl">
             <p className="text-center text-sm font-semibold text-cyan-400">Fonctionnalités</p>
-            <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">Tout pour relancer.<br /><span className="text-zinc-500">Rien à apprendre.</span></h2>
+            <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">Tout pour relancer. <br /><span className="text-zinc-500">Rien à apprendre.</span></h2>
             <div className="mt-12 grid gap-4 sm:grid-cols-2">
               {features.map(({ icon: Icon, tag, title, text }, i) => (
                 <Reveal key={title} delay={i * 0.08}><div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.10),transparent_60%)]">
@@ -169,7 +176,7 @@ export default function HomePage() {
         <section className="px-4 py-20">
           <Reveal><div className="mx-auto max-w-5xl">
             <p className="text-center text-sm font-semibold text-cyan-400">Bientôt dans la version Pro</p>
-            <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">La prestation est finie.<br /><span className="text-zinc-500">L&apos;avis Google arrive.</span></h2>
+            <h2 className="mt-3 text-center text-4xl font-bold sm:text-6xl">La prestation est finie. <br /><span className="text-zinc-500">L&apos;avis Google arrive.</span></h2>
             <p className="mx-auto mt-4 max-w-xl text-center text-zinc-400">Quand la prestation est terminée, l&apos;outil demande un avis à votre client au bon moment. Plus d&apos;avis, plus de nouveaux clients qui vous trouvent.</p>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {[

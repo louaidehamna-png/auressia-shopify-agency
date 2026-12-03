@@ -516,7 +516,7 @@ export function HeroTitle() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease }}
       >
-        <span className="block">Vos devis</span>
+        <span className="block">Vos devis</span>{" "}
         <span className="block">
           <span className="relative inline-block overflow-hidden pb-[0.08em] align-bottom">
             <AnimatePresence mode="wait">
@@ -533,7 +533,7 @@ export function HeroTitle() {
             </AnimatePresence>
           </span>
         </span>
-        <span className="block text-zinc-500">On les relance pour vous.</span>
+        {" "}<span className="block text-zinc-500">On les relance pour vous.</span>
       </motion.h1>
     </MotionConfig>
   );
