@@ -22,7 +22,9 @@ export function Reveal({ children, delay = 0, className }: { children: React.Rea
   );
 }
 
-const notifs = [
+type Notif = { key: string; time: string; title: string; sub: string; accent: boolean };
+
+const defaultNotifs: Notif[] = [
   { key: "devis", time: "il y a 5 j", title: "Devis ajouté", sub: "M. Martin · Salle de bain · 2 450 €. Relances programmées.", accent: false },
   { key: "relance", time: "il y a 2 j", title: "2e relance envoyée", sub: "À M. Martin, à votre nom, par email.", accent: false },
   { key: "reponse", time: "maintenant", title: "M. Martin a répondu ✅", sub: "« Ok pour le devis, on démarre quand ? »", accent: true },
@@ -38,7 +40,7 @@ function StatusIcons() {
   );
 }
 
-export function PhoneMockup() {
+export function PhoneMockup({ notifs = defaultNotifs }: { notifs?: Notif[] }) {
   const [step, setStep] = useState(1);
 
   useEffect(() => {

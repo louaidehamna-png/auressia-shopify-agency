@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
-export function WaitlistForm({ id, align = "center" }: { id?: string; align?: "center" | "left" }) {
+export function WaitlistForm({ id, align = "center", defaultActivity }: { id?: string; align?: "center" | "left"; defaultActivity?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [volume, setVolume] = useState("");
 
@@ -38,7 +38,7 @@ export function WaitlistForm({ id, align = "center" }: { id?: string; align?: "c
   return (
     <form id={id} onSubmit={onSubmit} className={`mx-auto flex w-full max-w-md flex-col gap-3 ${align === "left" ? "lg:mx-0" : ""}`}>
       <input name="email" type="email" required placeholder="Votre email" className={input} />
-      <input name="activity" required minLength={2} placeholder="Votre métier (plombier, nettoyage...)" className={input} />
+      <input name="activity" defaultValue={defaultActivity} required minLength={2} placeholder="Votre métier (plombier, nettoyage...)" className={input} />
       <div className="text-left">
         <p className="mb-2 text-sm text-zinc-400">Devis envoyés par mois <span className="text-zinc-500">(facultatif)</span></p>
         <input type="hidden" name="quotesPerMonth" value={volume} />

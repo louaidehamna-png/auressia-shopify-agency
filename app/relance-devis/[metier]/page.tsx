@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WaitlistForm } from "@/components/relance/WaitlistForm";
-import { Reveal, ScrollProgress, StickyCta } from "@/components/relance/Motion";
+import { Reveal, ScrollProgress, StickyCta, PhoneMockup, Timeline, DevisScene, Marquee, QuestionButton } from "@/components/relance/Motion";
 import { metiers, getMetier } from "@/lib/metiers";
 import { Check, ShieldCheck } from "lucide-react";
 
@@ -64,18 +64,27 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
         {/* HERO */}
         <section className="relative px-4 pt-36 pb-20">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.14),transparent_60%)]" />
-          <div className="relative mx-auto max-w-3xl text-center">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 text-center lg:grid-cols-[1.15fr_0.85fr] lg:text-left">
+            <div>
             <nav className="mb-6 text-sm text-zinc-500">
               <Link href="/" className="hover:text-white">Accueil</Link> <span className="mx-1">/</span> Relance de devis pour {m.nom}
             </nav>
-            <h1 className="text-5xl font-bold leading-[1.04] sm:text-6xl">
+            <h1 className="text-5xl font-bold leading-[1.04] sm:text-6xl xl:text-7xl">
               Relance de devis pour {m.nom}.{" "}
               <span className="block text-cyan-400">{m.titre}</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">{m.intro}</p>
-            <div className="mt-10">
-              <WaitlistForm id="inscription" />
+            <Reveal delay={0.1}><p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-zinc-400 lg:mx-0">{m.intro}</p></Reveal>
+            <Reveal delay={0.2} className="mt-10">
+              <WaitlistForm id="inscription" align="left" defaultActivity={m.singulier} />
+            </Reveal>
             </div>
+            <PhoneMockup
+              notifs={[
+                { key: "devis", time: "il y a 5 j", title: "Devis ajouté", sub: `${m.exemple.client} · ${m.exemple.objet}. Relances programmées.`, accent: false },
+                { key: "relance", time: "il y a 2 j", title: "2e relance envoyée", sub: `À ${m.exemple.client}, à votre nom, par email.`, accent: false },
+                { key: "reponse", time: "maintenant", title: `${m.exemple.client} a répondu ✅`, sub: "« Ok pour le devis, on en parle ? »", accent: true },
+              ]}
+            />
           </div>
         </section>
 
@@ -87,11 +96,12 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
               <span className="text-zinc-500">Parce qu&apos;un silence n&apos;est pas un non.</span>
             </h2>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {m.douleurs.map((x) => (
-                <div key={x.t} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <h3 className="text-lg font-semibold">{x.t}</h3>
+              {m.douleurs.map((x, i) => (
+                <Reveal key={x.t} delay={i * 0.1}><div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.10),transparent_60%)]">
+                  <span className="text-sm font-semibold text-cyan-400">0{i + 1}</span>
+                  <h3 className="mt-3 text-lg font-semibold">{x.t}</h3>
                   <p className="mt-2 text-sm text-zinc-400">{x.d}</p>
-                </div>
+                </div></Reveal>
               ))}
             </div>
           </Reveal>
@@ -123,15 +133,8 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
         <section className="px-4 py-16">
           <Reveal className="mx-auto max-w-5xl">
             <h2 className="text-center text-4xl font-bold sm:text-5xl">3 étapes. C&apos;est tout.</h2>
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {steps.map((s, i) => (
-                <div key={s.t} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-400 font-bold text-black">{i + 1}</span>
-                  <h3 className="mt-4 text-lg font-semibold">{s.t}</h3>
-                  <p className="mt-2 text-sm text-zinc-400">{s.d}</p>
-                </div>
-              ))}
-            </div>
+            <div className="mt-14"><Timeline steps={steps.map((x) => ({ title: x.t, text: x.d, tag: "" }))} /></div>
+            <DevisScene />
           </Reveal>
         </section>
 
@@ -175,6 +178,7 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
         <section className="px-4 pb-24 pt-8">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="text-2xl font-bold">Auressia pour les autres métiers</h2>
+            <div className="mt-6"><Marquee items={metiers.map((x) => x.nom.charAt(0).toUpperCase() + x.nom.slice(1))} /></div>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {metiers.filter((x) => x.slug !== m.slug).map((x) => (
                 <Link key={x.slug} href={`/relance-devis/${x.slug}`} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 transition hover:border-cyan-400/50 hover:text-white">
@@ -186,6 +190,7 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
         </section>
       </main>
       <StickyCta />
+      <QuestionButton />
       <Footer />
     </>
   );
