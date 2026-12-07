@@ -139,7 +139,7 @@ export const metiers: Metier[] = [
     },
     faqs: [
       { q: "Je peux relancer plus vite que J+3 ?", a: "Oui, le rythme est réglable. Pour un déménagement, une première relance à J+1 ou J+2 est souvent plus adaptée." },
-      { q: "Les relances partent de mon adresse ?", a: "Elles partent à votre nom. Le client peut vous répondre directement." },
+      { q: "Les relances partent de mon adresse ?", a: "Pas de votre boîte mail : elles partent d'une adresse d'envoi d'Auressia, avec le nom de votre entreprise. Votre e-mail et votre téléphone figurent dans chaque relance pour que le client vous réponde directement." },
     ],
   },
   {

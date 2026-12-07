@@ -25,15 +25,15 @@ export function WaitlistForm({ id, align = "center", defaultActivity }: { id?: s
 
   if (status === "done") {
     return (
-      <div className="mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-cyan-400/30 bg-cyan-400/10 px-6 py-5 text-left text-white">
-        <Check className="h-5 w-5 shrink-0 text-cyan-400" />
+      <div className="mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-green-400/30 bg-green-400/10 px-6 py-5 text-left text-white">
+        <Check className="h-5 w-5 shrink-0 text-green-400" />
         <p>C&apos;est noté. Vous êtes inscrit, et vous serez prévenu dès l&apos;ouverture. Si vous faites partie des 50 premiers, l&apos;Offre Fondateurs vous est réservée.</p>
       </div>
     );
   }
 
   const input =
-    "h-12 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-base text-white placeholder:text-zinc-500 outline-none focus:border-cyan-400";
+    "h-12 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-base text-white placeholder:text-zinc-500 outline-none focus:border-green-400";
 
   return (
     <form id={id} onSubmit={onSubmit} className={`mx-auto flex w-full max-w-md flex-col gap-3 ${align === "left" ? "lg:mx-0" : ""}`}>
@@ -55,7 +55,7 @@ export function WaitlistForm({ id, align = "center", defaultActivity }: { id?: s
               onClick={() => setVolume(volume === o.v ? "" : o.v)}
               className={`h-11 rounded-xl border text-sm font-semibold transition ${
                 volume === o.v
-                  ? "border-cyan-400 bg-cyan-400/15 text-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.25)]"
+                  ? "border-green-400 bg-green-400/15 text-green-300 shadow-[0_0_16px_rgba(74,222,128,0.25)]"
                   : "border-white/15 bg-white/5 text-zinc-300 hover:border-white/30"
               }`}
             >
@@ -67,7 +67,7 @@ export function WaitlistForm({ id, align = "center", defaultActivity }: { id?: s
       <button
         type="submit"
         disabled={status === "sending"}
-        className="flex h-14 items-center justify-between rounded-xl bg-cyan-400 px-5 text-base font-semibold text-black shadow-[0_10px_30px_-10px_rgba(34,211,238,0.6)] transition hover:-translate-y-0.5 hover:bg-cyan-300 disabled:opacity-60"
+        className="flex h-14 items-center justify-between rounded-xl bg-green-400 px-5 text-base font-semibold text-black shadow-[0_10px_30px_-10px_rgba(74,222,128,0.6)] transition hover:-translate-y-0.5 hover:bg-green-300 disabled:opacity-60"
       >
         {status === "sending" ? "Envoi..." : "Réserver ma place fondateur"}
         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/15">
@@ -78,9 +78,9 @@ export function WaitlistForm({ id, align = "center", defaultActivity }: { id?: s
         <p className="text-center text-sm text-red-400">Un problème est survenu. Réessayez dans un instant.</p>
       )}
       <div className={`flex flex-wrap justify-center gap-x-5 ${align === "left" ? "lg:justify-start" : ""} gap-y-1 text-xs text-zinc-400`}>
-        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-cyan-400" />30 jours gratuits</span>
-        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-cyan-400" />Sans carte bancaire</span>
-        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-cyan-400" />Aucun spam</span>
+        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />30 jours gratuits</span>
+        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />Sans carte bancaire</span>
+        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />Aucun spam</span>
       </div>
     </form>
   );
