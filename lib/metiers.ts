@@ -16,7 +16,7 @@ export const metiers: Metier[] = [
     singulier: "plombier",
     titre: "Vos devis de plomberie relancés pour vous.",
     intro:
-      "Entre deux dépannages et un chantier de salle de bain, relancer un devis passe toujours après. Auressia s'en charge à votre nom, par email, jusqu'à ce que le client réponde.",
+      "Entre deux dépannages et un chantier de salle de bain, relancer un devis passe toujours après. Auressia s'en charge à votre nom, par email, à J+3, J+7 et J+14.",
     douleurs: [
       { t: "Le client compare trois devis", d: "Celui qui relance au bon moment a souvent l'avantage. Sans relance, votre devis reste au fond de sa boîte mail." },
       { t: "Pas le temps entre deux interventions", d: "Vous êtes sous un évier, pas devant un ordinateur. Les relances partent sans vous." },
@@ -28,7 +28,7 @@ export const metiers: Metier[] = [
       message: "Bonjour Mme Leroy, avez-vous pu regarder le devis pour la rénovation de votre salle de bain ? Je reste disponible si vous voulez ajuster quelque chose.",
     },
     faqs: [
-      { q: "Ça marche avec mon logiciel de devis de plomberie ?", a: "Oui. Vous gardez votre logiciel. Vous transférez simplement l'email du devis ou déposez le PDF dans Auressia." },
+      { q: "Ça marche avec mon logiciel de devis de plomberie ?", a: "Oui. Vous gardez votre logiciel. Vous notez simplement le client, son email et le montant dans Auressia. Vous pouvez aussi créer vos devis directement dedans." },
       { q: "Et pour les petits dépannages ?", a: "Vous choisissez quels devis relancer. Beaucoup de plombiers réservent les relances aux devis de chantier, et laissent les petits dépannages de côté." },
     ],
   },
@@ -64,7 +64,7 @@ export const metiers: Metier[] = [
     douleurs: [
       { t: "Des montants élevés, des décisions lentes", d: "Le client attend une aide, compare, en parle en famille. Sans relance, il oublie qui lui a fait le meilleur devis." },
       { t: "La saison passe vite", d: "Avant l'hiver ou avant l'été, chaque semaine compte. Les relances évitent que le chantier glisse au mois suivant." },
-      { t: "Trop de devis pour tout suivre", d: "Le tableau de bord vous montre en un coup d'œil qui a répondu et qui appeler." },
+      { t: "Trop de devis pour tout suivre", d: "Le tableau de bord vous montre en un coup d'œil ce qui est en attente, relancé ou signé." },
     ],
     exemple: {
       client: "M. et Mme Petit",
@@ -72,8 +72,8 @@ export const metiers: Metier[] = [
       message: "Bonjour, je me permets de revenir vers vous au sujet du devis pour la pompe à chaleur. Si vous attendez une réponse pour une aide, je peux vous indiquer les documents utiles.",
     },
     faqs: [
-      { q: "Et les rappels d'entretien annuel ?", a: "C'est prévu dans une prochaine version : rappeler automatiquement vos clients quand leur entretien approche. Pour l'instant, Auressia relance les devis." },
-      { q: "Combien de relances par devis ?", a: "Par défaut trois (J+3, J+7, J+14). Vous pouvez changer le rythme ou le nombre." },
+      { q: "Ça gère les rappels d'entretien annuel ?", a: "Pas aujourd'hui. Auressia s'occupe des relances de devis." },
+      { q: "Combien de relances par devis ?", a: "Trois : à J+3, J+7 et J+14. Vous pouvez les arrêter à tout moment en marquant le devis signé ou perdu." },
     ],
   },
   {
@@ -95,7 +95,7 @@ export const metiers: Metier[] = [
     },
     faqs: [
       { q: "Je dois changer ma façon de faire mes devis ?", a: "Non. Vous continuez exactement comme avant. Auressia s'occupe seulement de ce qui se passe après l'envoi." },
-      { q: "Ça s'arrête si le client répond ?", a: "Oui, les relances s'arrêtent dès que le client répond, ou quand vous marquez le devis comme signé ou perdu." },
+      { q: "Ça s'arrête si le client répond ?", a: "Le client vous répond directement. Vous marquez le devis signé ou perdu en un clic, et plus rien ne part." },
     ],
   },
   {
@@ -116,8 +116,8 @@ export const metiers: Metier[] = [
       message: "Bonjour, je reviens vers vous concernant notre proposition pour l'entretien des parties communes. Nous pouvons organiser une visite si vous souhaitez ajuster la fréquence.",
     },
     faqs: [
-      { q: "Ça marche pour les clients professionnels ?", a: "Oui. Le ton des relances s'adapte : plus formel pour un syndic ou une entreprise, plus simple pour un particulier." },
-      { q: "Plusieurs personnes de mon équipe peuvent l'utiliser ?", a: "C'est prévu. Pour le lancement, un compte par entreprise." },
+      { q: "Ça marche pour les clients professionnels ?", a: "Oui. Vous écrivez vos textes de relance : plus formels pour un syndic, plus simples pour un particulier." },
+      { q: "Plusieurs personnes de mon équipe peuvent l'utiliser ?", a: "Aujourd'hui, c'est un compte par entreprise." },
     ],
   },
   {
@@ -128,7 +128,7 @@ export const metiers: Metier[] = [
     intro:
       "Le client demande trois ou quatre devis de déménagement et choisit souvent le premier qui le recontacte. Auressia fait en sorte que ce soit vous.",
     douleurs: [
-      { t: "Une décision rapide", d: "Un déménagement se décide en quelques jours. Une relance à J+2 ou J+3 peut tout changer." },
+      { t: "Une décision rapide", d: "Un déménagement se décide en quelques jours. Une première relance à J+3 peut tout changer." },
       { t: "Des dates qui se remplissent", d: "La relance peut rappeler au client que la date qu'il souhaite est encore disponible." },
       { t: "Des demandes qui arrivent le soir", d: "Vous traitez les devis quand vous pouvez, les relances suivent toutes seules." },
     ],
@@ -138,7 +138,7 @@ export const metiers: Metier[] = [
       message: "Bonjour Mme Martin, je reviens vers vous pour votre déménagement vers Lyon. La date que vous aviez indiquée est encore disponible chez nous, souhaitez-vous la bloquer ?",
     },
     faqs: [
-      { q: "Je peux relancer plus vite que J+3 ?", a: "Oui, le rythme est réglable. Pour un déménagement, une première relance à J+1 ou J+2 est souvent plus adaptée." },
+      { q: "Quand part la première relance ?", a: "Trois jours après l'envoi du devis, puis à J+7 et J+14." },
       { q: "Les relances partent de mon adresse ?", a: "Pas de votre boîte mail : elles partent d'une adresse d'envoi d'Auressia, avec le nom de votre entreprise. Votre e-mail et votre téléphone figurent dans chaque relance pour que le client vous réponde directement." },
     ],
   },
@@ -148,7 +148,7 @@ export const metiers: Metier[] = [
     singulier: "paysagiste",
     titre: "Vos devis d'aménagement relancés pour vous.",
     intro:
-      "Création de jardin, terrasse, entretien à l'année : vos clients prennent leur temps pour décider. Auressia garde le lien jusqu'à leur réponse.",
+      "Création de jardin, terrasse, entretien à l'année : vos clients prennent leur temps pour décider. Auressia garde le lien à votre place.",
     douleurs: [
       { t: "Des projets qui mûrissent longtemps", d: "Un aménagement de jardin se décide parfois en plusieurs semaines. Les relances espacées vous gardent en tête." },
       { t: "Des contrats d'entretien à décrocher", d: "Un contrat à l'année vaut bien quelques relances polies." },
@@ -160,8 +160,8 @@ export const metiers: Metier[] = [
       message: "Bonjour M. Rossi, je me permets de revenir vers vous pour le projet de terrasse. Si vous voulez, je peux repasser pour affiner les dimensions.",
     },
     faqs: [
-      { q: "Ça marche pour l'entretien saisonnier ?", a: "Pour l'instant, Auressia relance les devis. Les rappels de saison sont prévus dans une prochaine version." },
-      { q: "C'est compliqué à mettre en place ?", a: "Non. Pour les 50 premiers inscrits, l'installation est faite avec vous en 15 minutes en visio." },
+      { q: "Ça marche pour l'entretien saisonnier ?", a: "Oui pour les devis d'entretien : ils sont relancés comme les autres. Auressia n'envoie pas de rappels de saison." },
+      { q: "C'est compliqué à mettre en place ?", a: "Non. Vous créez votre compte, vous ajoutez un devis, et les relances sont programmées." },
     ],
   },
   {
@@ -183,7 +183,7 @@ export const metiers: Metier[] = [
     },
     faqs: [
       { q: "Ça marche pour des propositions, pas seulement des devis ?", a: "Oui. Devis, proposition commerciale, estimation : tout document envoyé à un prospect peut être relancé." },
-      { q: "Je travaille avec des clients à l'étranger.", a: "Les relances peuvent être écrites dans la langue de votre choix. L'interface est en français pour le lancement." },
+      { q: "Je travaille avec des clients à l'étranger.", a: "Les relances peuvent être écrites dans la langue de votre choix. L'interface est en français." },
     ],
   },
 ];

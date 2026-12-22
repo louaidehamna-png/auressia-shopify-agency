@@ -4,7 +4,7 @@ import { ContactForm } from "./ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Parlons de votre projet. Audit gratuit de 30 minutes, réponse sous 24h, sans engagement.",
+    "Une question sur Auressia, votre compte ou vos relances de devis ? Réponse sous 24h.",
   alternates: { canonical: "/contact" },
 };
 

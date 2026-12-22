@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { PRIX_NOMBRE } from "@/lib/offre";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Auressia",
   },
   description:
-    "Auressia relance automatiquement vos devis sans réponse, à votre nom, par email. Pour les artisans, freelances et petites entreprises. 39 €/mois, sans engagement.",
+    "Auressia relance automatiquement vos devis sans réponse, à votre nom, par email et SMS. Pour les artisans, freelances et petites entreprises. 25 € par mois, 30 jours gratuits.",
   keywords: [
     "relance devis automatique",
     "logiciel relance devis",
@@ -42,9 +43,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "Auressia",
-    images: [{ url: "/og-image-v2.png", width: 1200, height: 630, alt: "Auressia : vos devis relancés automatiquement" }],
+    images: [{ url: "/og-image-v3.png", width: 1200, height: 630, alt: "Auressia : vos devis relancés automatiquement" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-image-v2.png"] },
+  twitter: { card: "summary_large_image", images: ["/og-image-v3.png"] },
   robots: { index: true, follow: true },
 };
 
@@ -57,7 +58,7 @@ const organizationSchema = {
       name: "Auressia",
       url: BASE_URL,
       email: "louaidehamna@gmail.com",
-      logo: `${BASE_URL}/logo.png`,
+      logo: `${BASE_URL}/logo-auressia-2026-12.png`,
       founder: { "@type": "Person", name: "Louai Dehamna" },
       address: { "@type": "PostalAddress", addressLocality: "Nice", addressCountry: "FR" },
     },
@@ -67,7 +68,7 @@ const organizationSchema = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description: "Relance automatique des devis sans réponse, par email, au nom du professionnel.",
-      offers: { "@type": "Offer", price: "39", priceCurrency: "EUR" },
+      offers: { "@type": "Offer", price: PRIX_NOMBRE, priceCurrency: "EUR" },
       publisher: { "@id": `${BASE_URL}/#organization` },
     },
   ],

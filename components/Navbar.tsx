@@ -1,40 +1,31 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
+import { LogoMark } from "@/components/Logo";
+import { CONNEXION_URL, INSCRIPTION_URL } from "@/lib/offre";
 
 const links = [
   { label: "Fonctionnalités", href: "/#fonctionnalites" },
-  { label: "Tarifs", href: "/#tarifs" },
+  { label: "Tarif", href: "/#tarifs" },
   { label: "FAQ", href: "/#faq" },
   { label: "Blog", href: "/blog" },
 ];
 
 export function Navbar() {
   return (
-    <header className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
-      <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-zinc-900/90 px-3 py-2 text-white shadow-lg">
-        <Link href="/" className="mr-3 flex items-center gap-2 px-2">
-          <Image src="/vert/logo-light.png" alt="Auressia" width={26} height={26} priority />
-          <span className="text-lg font-bold tracking-tight">auressia</span>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-zinc-200/70 bg-white/85 backdrop-blur-xl">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 text-zinc-900">
+        <Link href="/" className="flex items-center gap-2.5">
+          <LogoMark />
+          <span className="text-xl font-bold tracking-tight">Auressia</span>
         </Link>
-        <div className="hidden items-center gap-0.5 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:text-white"
-            >
-              {link.label}
-            </Link>
+        <div className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="rounded-full px-3 py-2 text-sm text-zinc-600 transition-colors hover:text-zinc-900">{l.label}</Link>
           ))}
         </div>
-        <Link
-          href="/#inscription"
-          className="ml-3 rounded-full bg-green-400 px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-green-300"
-        >
-          Place fondateur →
-        </Link>
+        <div className="flex items-center gap-1.5">
+          <a href={CONNEXION_URL} className="hidden whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-900 min-[400px]:block">Se connecter</a>
+          <a href={INSCRIPTION_URL} className="whitespace-nowrap rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700">Essai gratuit</a>
+        </div>
       </nav>
     </header>
   );

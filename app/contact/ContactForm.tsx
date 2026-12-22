@@ -56,8 +56,7 @@ export function ContactForm() {
                 Message reçu.
               </h1>
               <p className="text-muted-foreground text-lg">
-                Je vous réponds sous 24h pour convenir d&apos;un créneau
-                d&apos;audit. À très bientôt.
+                Je vous réponds sous 24h par email. À très bientôt.
               </p>
             </div>
           ) : (
@@ -67,13 +66,11 @@ export function ContactForm() {
                   Contact
                 </p>
                 <h1 className="font-heading text-4xl font-semibold tracking-tight mb-4 sm:text-5xl">
-                  Parlons de votre
-                  <span className="text-azure"> projet.</span>
+
+                  Une question ?<span className="text-azure"> Écrivez-moi.</span>
                 </h1>
                 <p className="text-muted-foreground text-lg leading-relaxed">
-                  Remplissez ce formulaire et je vous réponds sous 24h pour
-                  convenir d&apos;un audit gratuit de 30 minutes. Pas
-                  d&apos;engagement, pas de pitch commercial.
+                  Sur Auressia, votre compte ou les relances. Je vous réponds moi-même, sous 24h.
                 </p>
               </div>
 
@@ -124,7 +121,7 @@ export function ContactForm() {
                   </label>
                   <input
                     {...register("activity")}
-                    placeholder="Ex : cabinet d'architectes, salon de coiffure, consultant RH…"
+                    placeholder="Ex : plombier, électricien, entreprise de nettoyage…"
                     className={cn(
                       "w-full rounded-xl border bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20",
                       errors.activity ? "border-destructive" : "border-border"
@@ -139,12 +136,12 @@ export function ContactForm() {
 
                 <div>
                   <label className="block text-sm font-medium mb-2">
-                    Ce que vous cherchez à résoudre
+                    Votre message
                   </label>
                   <textarea
                     {...register("message")}
                     rows={5}
-                    placeholder="Décrivez le problème ou l'objectif : tâches répétitives, demandes clients à gérer, présence en ligne à renforcer…"
+                    placeholder="Votre question, ou ce qui bloque"
                     className={cn(
                       "w-full rounded-xl border bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none",
                       errors.message ? "border-destructive" : "border-border"

@@ -46,7 +46,7 @@ export default async function BlogArticlePage({ params }: Props) {
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
-    image: `${BASE_URL}/og-image.png`,
+    image: `${BASE_URL}/og-image-v3.png`,
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
     author: {

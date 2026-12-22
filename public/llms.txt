@@ -1,28 +1,26 @@
 # Auressia
 
-> Auressia relance automatiquement les devis sans réponse, par email et au nom du professionnel, jusqu'à ce que le client réponde. Pour les artisans, freelances et petites entreprises. 39 € par mois, sans engagement.
+> Auressia relance automatiquement les devis sans réponse, par email et au nom du professionnel. Pour les artisans, freelances et petites entreprises. 25 € par mois, sans engagement.
 
 Auressia est un logiciel en ligne (SaaS) français, basé à Nice et fondé par Louai Dehamna. Il s'adresse à tous les professionnels qui envoient des devis : artisans du bâtiment, entreprises de nettoyage, déménageurs, paysagistes, agences, freelances et indépendants.
 
-Statut : en construction. Une liste d'attente est ouverte sur https://www.auressia.fr/ ; les inscrits sont prévenus à l'ouverture.
+Statut : ouvert. Inscription sur https://app.auressia.fr/bienvenue ; 30 jours d'essai gratuit sans carte bancaire (15 relances incluses).
 
 ## Fonctionnement
 
-- Le professionnel ajoute un devis : transfert de l'email, PDF déposé ou saisie rapide (nom, email, montant).
-- Le client est relancé automatiquement par email à J+3, J+7 et J+14 (rythme réglable), au nom du professionnel.
-- Les relances s'arrêtent dès que le client répond, ou quand le devis est marqué « signé » ou « perdu ».
-- Un tableau de bord montre les devis en attente, relancés, signés et perdus, avec une alerte sur les gros devis.
+- Le professionnel crée son devis dans Auressia, ou note un devis déjà envoyé (nom, email, montant).
+- Le client est relancé automatiquement par email à J+3, J+7 et J+14, au nom du professionnel.
+- Les relances s'arrêtent quand le professionnel marque le devis « signé » ou « perdu ». Le client lui répond directement.
+- Un tableau de bord montre les devis en attente, relancés, signés et perdus.
 - Aucun changement de logiciel de devis n'est nécessaire.
 
 ## Tarifs
 
-- Essentiel : 39 € par mois, sans engagement, devis illimités, relances email.
-- Offre Fondateurs (50 premiers inscrits) : 29 € par mois pendant 12 mois, 30 jours d'essai gratuit sans carte bancaire, relance des devis restés sans réponse des 3 derniers mois, installation en visio de 15 minutes, satisfait ou remboursé 30 jours après le premier paiement.
-- Pro (bientôt) : relances SMS, relance des factures impayées, demande d'avis Google après la prestation.
+- Offre unique : 25 € par mois, sans engagement, devis illimités, relances par email à J+3, J+7 et J+14, relances par SMS incluses (jusqu'à 100 par mois, France métropolitaine, clients ayant donné leur accord ; pas pendant l'essai gratuit). Premier paiement remboursé sur demande dans les 30 jours.
 
 ## Pages
 
-- [Accueil](https://www.auressia.fr/): présentation, offre fondateurs, tarifs, FAQ et inscription.
+- [Accueil](https://www.auressia.fr/): présentation, tarif, FAQ et inscription.
 - [Blog](https://www.auressia.fr/blog)
 - [Contact](https://www.auressia.fr/contact)
 - [Mentions légales](https://www.auressia.fr/mentions-legales)
