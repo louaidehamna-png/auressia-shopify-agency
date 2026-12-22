@@ -78,8 +78,8 @@ export function WaitlistForm({ id, align = "center", defaultActivity }: { id?: s
         <p className="text-center text-sm text-red-400">Un problème est survenu. Réessayez dans un instant.</p>
       )}
       <div className={`flex flex-wrap justify-center gap-x-5 ${align === "left" ? "lg:justify-start" : ""} gap-y-1 text-xs text-zinc-400`}>
-        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />30 jours gratuits</span>
-        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />Sans carte bancaire</span>
+        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />SMS inclus</span>
+        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />Sans engagement</span>
         <span className="flex items-center gap-1"><Check className="h-3 w-3 text-green-400" />Aucun spam</span>
       </div>
     </form>

@@ -24,7 +24,7 @@ export function Navbar() {
         </div>
         <div className="flex items-center gap-1.5">
           <a href={CONNEXION_URL} className="hidden whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-900 min-[400px]:block">Se connecter</a>
-          <a href={INSCRIPTION_URL} className="whitespace-nowrap rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700">Essai gratuit</a>
+          <a href={INSCRIPTION_URL} className="whitespace-nowrap rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700">Commencer</a>
         </div>
       </nav>
     </header>

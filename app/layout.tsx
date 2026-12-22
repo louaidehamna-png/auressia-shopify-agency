@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Auressia",
   },
   description:
-    "Auressia relance automatiquement vos devis sans réponse, à votre nom, par email et SMS. Pour les artisans, freelances et petites entreprises. 25 € par mois, 30 jours gratuits.",
+    "Auressia relance automatiquement vos devis sans réponse, à votre nom, par email et SMS. Pour les artisans, freelances et petites entreprises. 25 € par mois, SMS inclus, sans engagement.",
   keywords: [
     "relance devis automatique",
     "logiciel relance devis",
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "Auressia",
-    images: [{ url: "/og-image-v3.png", width: 1200, height: 630, alt: "Auressia : vos devis relancés automatiquement" }],
+    images: [{ url: "/og-image-v4.png", width: 1200, height: 630, alt: "Auressia : vos devis relancés automatiquement" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-image-v3.png"] },
+  twitter: { card: "summary_large_image", images: ["/og-image-v4.png"] },
   robots: { index: true, follow: true },
 };
 

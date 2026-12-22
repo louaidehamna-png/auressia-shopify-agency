@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Mail } from "lucide-react";
-import { INSCRIPTION_URL } from "@/lib/offre";
+import { INSCRIPTION_URL, PRIX } from "@/lib/offre";
 import { LogoMark } from "@/components/Logo";
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 
@@ -261,8 +261,8 @@ export function StickyCta() {
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
         >
-          <span className="font-semibold">Essayer gratuitement →</span>
-          <span className="text-xs text-white/90">30 jours gratuits · Sans carte</span>
+          <span className="font-semibold">Commencer · {PRIX} par mois →</span>
+          <span className="text-xs text-white/90">Sans engagement · SMS inclus</span>
         </motion.a>
       )}
     </AnimatePresence>

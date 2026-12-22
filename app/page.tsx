@@ -10,7 +10,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.auressia.fr";
 
 export const metadata: Metadata = {
   title: { absolute: "Auressia : vos devis relancés automatiquement" },
-  description: `Vous envoyez des devis et n'avez pas le temps de relancer ? Auressia relance vos clients à votre place, par email et SMS, à J+3, J+7 et J+14. ${PRIX} par mois, 30 jours gratuits.`,
+  description: `Vous envoyez des devis et n'avez pas le temps de relancer ? Auressia relance vos clients à votre place, par email et SMS, à J+3, J+7 et J+14. ${PRIX} par mois, SMS inclus, sans engagement.`,
   alternates: { canonical: BASE_URL },
 };
 
@@ -30,11 +30,11 @@ const steps = [
 const faqs = [
   { q: "Est-ce que le client sait que c'est automatique ?", a: "Les relances portent votre nom et le texte que vous avez choisi. Elles sont écrites comme un vrai message, pas comme une publicité." },
   { q: "Le mail part de ma boîte ?", a: "Pas encore. Il part d'une adresse d'envoi d'Auressia, avec le nom de votre entreprise. Votre email et votre téléphone sont dans le message, pour que le client vous réponde directement." },
-  { q: "Comment marchent les SMS ?", a: "Ils sont compris dans l'abonnement, jusqu'à 100 par mois, vers les mobiles en France métropolitaine. Ils partent en plus de l'email, seulement aux clients qui ont accepté d'être contactés par SMS. Pendant l'essai gratuit, les relances se font par email." },
+  { q: "Comment marchent les SMS ?", a: "Ils sont compris dans l'abonnement, jusqu'à 100 par mois, vers les mobiles en France métropolitaine. Ils partent en plus de l'email, seulement aux clients qui ont accepté d'être contactés par SMS." },
   { q: "Je dois changer de logiciel de devis ?", a: "Non. Vous pouvez garder votre outil et noter vos devis dans Auressia, ou créer vos devis directement dedans." },
   { q: "Et si le client a déjà répondu ?", a: "Vous marquez le devis signé ou perdu en un clic, et plus aucune relance ne part." },
-  { q: "Comment marche l'essai gratuit ?", a: "30 jours à partir de la création du compte, sans carte bancaire, avec 15 relances incluses. À la fin, vous choisissez de vous abonner ou non." },
-  { q: "Je peux arrêter quand je veux ?", a: "Oui, c'est sans engagement. Et votre premier paiement est remboursé si vous le demandez dans les 30 jours." },
+  { q: "Il y a un essai gratuit ?", a: `Non. L'abonnement est à ${PRIX} par mois dès le départ. Si Auressia ne vous convient pas, votre premier paiement est remboursé si vous le demandez dans les 30 jours.` },
+  { q: "Je peux arrêter quand je veux ?", a: "Oui, c'est sans engagement. Vous gardez l'accès jusqu'à la fin du mois déjà payé, puis plus rien n'est prélevé." },
 ];
 
 const faqSchema = {
@@ -117,7 +117,7 @@ export default function HomePage() {
             </div>
             <div className="rounded-3xl bg-white p-7 text-zinc-900 sm:p-9">
               <p className="flex items-baseline gap-2"><span className="text-7xl font-bold tracking-[-0.05em]">{PRIX}</span><span className="text-lg text-zinc-600">par mois</span></p>
-              <p className="mt-1 text-zinc-600">Après 30 jours gratuits, sans engagement</p>
+              <p className="mt-1 text-zinc-600">Sans engagement, SMS inclus</p>
               <ul className="mt-7 space-y-3 border-t border-zinc-200 pt-6">
                 {INCLUS.map((f) => <li key={f} className="flex gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-green-700" />{f}</li>)}
               </ul>
